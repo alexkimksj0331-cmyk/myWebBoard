@@ -1,5 +1,9 @@
+// ai조언
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+
 // 환경변수 불러오기
-require('dotenv').config();
+//require('dotenv').config();
 
 // mysql 모듈 불러오기
 const mysql = require('mysql2/promise');
@@ -17,3 +21,4 @@ const connPool = mysql.createPool(dbConfig);
 
 // 모듈 내보내기
 module.exports = connPool;
+
