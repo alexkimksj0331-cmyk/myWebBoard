@@ -14,7 +14,8 @@ const dbConfig = {
     user: process.env.DBUSER,
     password: process.env.DBPASSWD,
     database: process.env.DATABASE,
-    connectionLimit: 5
+    connectionLimit: 5,
+    dateStrings: true
 };
 // 데이터베이스 연결 풀 생성
 const connPool = mysql.createPool(dbConfig);

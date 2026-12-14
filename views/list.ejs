@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게시판</title>
+</head>
+<style>
+  table { width: 600px; }
+</style>
+<body>
+  <h1>게시판</h1>
+  <table>
+    <tr>
+      <th>글번호</th>
+      <th>작성자</th>
+      <th>제 목</th>
+      <th>작성일</th>
+      <th>조회</th>
+    </tr>
+    <% for (let i = 0; i < rows.length; i++) {
+     let row = rows[i];
+    %>
+    <tr>
+        <td><%= row.idx %></td>
+        <td><%= row.userid %></td>
+        <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
+        <td><%= row.reg_date %></td>
+        <td><%= row.hit %></td>
+    </tr>
+    <% } %>
+  </table>
+<%
+  let prev = page - 1;
+  let next = page + 1;
+%>
+    <table>
+    <tr>
+        <td width="33%">
+        <% if (prev >= 0) { %>
+            <a href="/board/list/<%= prev %>">[이전]</a>
+        <% } %>
+        </td>
+        <td></td>
+        <td width="33%">
+        <% if (next < totalPage) { %>
+            <a href="/board/list/<%= next %>">[다음]</a>
+        <% } %>
+        </td>
+    </tr>
+    </table>
+
+</body>
+</html>
