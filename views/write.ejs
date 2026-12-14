@@ -1,31 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글쓰기</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>글쓰기</h1>
-    <form name="write" action="" method="post">
-        <table>
-            <tr>
-                <td>작성자</td>
-                <td><input type="text" name="userid" placeholder="아이디 입력" required></td>
-            </tr>
-            <tr>
-                <td>제목</td>
-                <td><input type="text" name="title" placeholder="제목 입력" required></td>
-            </tr>
-        
-            <tr>
-                <td>내용</td>
-                <td><textarea name="content" cols="30" rows="10" required></textarea></td>
-            </tr>
-            <tr>
-                <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="등록"></td>
-            </tr>
-        </table>
-    </form>
+  <main class="container narrow page-shell">
+    <header class="site-header">
+      <a class="brand" href="/board/list">myWebBoard <span>COMMUNITY</span></a>
+      <span class="user-label"><strong><%= userid %></strong>님</span>
+    </header>
+    <section class="form-panel">
+      <h1>글쓰기</h1>
+      <form class="form-card" method="post" action="/board/write">
+        <p class="muted">작성자: <%= userid %></p>
+        <label for="title">제목</label>
+        <input id="title" type="text" name="title" maxlength="255" required>
+        <label for="content">내용</label>
+        <textarea id="content" name="content" rows="12" required></textarea>
+        <div class="actions"><a class="button secondary" href="/board/list">취소</a><button type="submit">등록</button></div>
+      </form>
+    </section>
+  </main>
 </body>
 </html>

@@ -1,50 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글보기</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
-<style>
-  table { width: 500px; }
-</style>
 <body>
-    <h1>글보기</h1>
-    
-        <table>
-            <tr>
-                <td>작성자</td>
-                <td><%= row.userid %></td>
-            </tr>
-            <tr>
-                <td>제목</td>
-                <td><%= row.title %></td>
-            </tr>
-            <tr>
-                <td>작성일</td>
-                <td><%= row.reg_date %></td>
-            </tr>
-            <tr>
-                <td>조회</td>
-                <td><%= row.hit %></td>
-            </tr>
-            <tr>
-                <td>내용</td>
-                <!-- %= 을 %-로 수정하면 html 출력 -->
-                
-                <td><%- row.content %></td>
-            </tr>
-            
-        </table>
-        <table>
-            <tr>
-                <td width="50%"><a href="/board/edit/<%= row.idx %>">[수정]</a></td>
-                <td><a href="/board/del/<%= row.idx %>">[삭제]</a></td>
-            </tr>
-            <tr>
-                <td colspan="2"><a href="/board/list">[목록]</a></td>
-            </tr>
-        </table>
-    
+  <main class="container page-shell">
+    <header class="site-header">
+      <a class="brand" href="/board/list">myWebBoard <span>COMMUNITY</span></a>
+      <nav class="header-actions">
+        <span class="user-label"><strong><%= userid %></strong>님</span>
+        <a class="button secondary" href="<%= listUrl %>">목록으로</a>
+      </nav>
+    </header>
+    <section class="page-intro"><p class="eyebrow">COMMUNITY BOARD</p><h1>글보기</h1></section>
+    <section class="post-card">
+      <dl class="post-meta">
+        <dt>작성자</dt><dd><%= row.userid %></dd>
+        <dt>제목</dt><dd><%= row.title %></dd>
+        <dt>작성일</dt><dd><%= row.reg_date %></dd>
+        <dt>조회</dt><dd><%= row.hit %></dd>
+      </dl>
+      <div class="post-content"><%= row.content %></div>
+    </section>
+    <nav class="actions">
+      <% if (row.userid === userid) { %>
+        <a class="button secondary" href="/board/edit/<%= row.idx %>?page=<%= page %>&type=<%= encodeURIComponent(searchType) %>&keyword=<%= encodeURIComponent(keyword) %>">수정</a>
+        <a class="button danger" href="/board/del/<%= row.idx %>?page=<%= page %>&type=<%= encodeURIComponent(searchType) %>&keyword=<%= encodeURIComponent(keyword) %>">삭제</a>
+      <% } %>
+      <a class="button" href="<%= listUrl %>">목록</a>
+    </nav>
+
+    <section class="comments">
+      <h2>댓글 <span class="muted">(<%= comments.length %>)</span></h2>
+      <% if (comments.length === 0) { %><p class="muted">등록된 댓글이 없습니다.</p><% } %>
+      <ul class="comment-list">
+        <% for (const comment of comments) { %>
+          <li>
+            <div class="comment-heading"><strong><%= comment.userid %></strong><time><%= comment.reg_date %></time></div>
+            <p class="comment-content"><%= comment.content %></p>
+            <% if (comment.userid === userid) { %>
+              <form method="post" action="/board/comment/<%= comment.idx %>/delete">
+                <input type="hidden" name="idx" value="<%= row.idx %>">
+                <input type="hidden" name="page" value="<%= page %>">
+                <input type="hidden" name="type" value="<%= searchType %>">
+                <input type="hidden" name="keyword" value="<%= keyword %>">
+                <button class="text-button" type="submit">댓글 삭제</button>
+              </form>
+            <% } %>
+          </li>
+        <% } %>
+      </ul>
+      <form class="comment-form" method="post" action="/board/view/<%= row.idx %>?page=<%= page %>&type=<%= encodeURIComponent(searchType) %>&keyword=<%= encodeURIComponent(keyword) %>">
+        <label for="comment-content">댓글 작성 (<%= userid %>)</label>
+        <textarea id="comment-content" name="content" rows="3" required maxlength="2000"></textarea>
+        <input type="hidden" name="page" value="<%= page %>">
+        <button type="submit">댓글 등록</button>
+      </form>
+    </section>
+  </main>
 </body>
 </html>

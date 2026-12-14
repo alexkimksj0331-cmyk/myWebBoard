@@ -1,26 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>로그인</h1>
-    <form name="login" action="" method="post">
-        <table>
-            <tr>
-                <td>아이디</td>
-                <td><input type="text" name="userid" placeholder="아이디 입력" required></td>
-            </tr>
-            <tr>
-                <td>암호</td>
-                <td><input type="password" name="passwd" placeholder="암호 입력" required></td>
-            </tr>
-            <tr>
-                <td colspan="2"><input type="reset" value="초기화"> <input type="submit" value="로그인"></td>
-            </tr>
-        </table>
-    </form>
+    <main class="container narrow auth-shell">
+      <a class="brand auth-brand" href="/">myWebBoard <span>COMMUNITY</span></a>
+      <section class="form-panel auth-panel">
+        <h1>로그인</h1>
+        <p class="auth-description">계정에 로그인해 게시판을 이용하세요.</p>
+        <form class="form-card" name="login" action="" method="post">
+          <label for="userid">아이디</label>
+          <input id="userid" type="text" name="userid" placeholder="아이디 입력" required>
+          <label for="passwd">암호</label>
+          <input id="passwd" type="password" name="passwd" placeholder="암호 입력" required>
+          <div class="actions"><button type="submit">로그인</button><a class="button secondary" href="/users/reg">회원가입</a></div>
+        </form>
+      </section>
+    </main>
 </body>
 </html>

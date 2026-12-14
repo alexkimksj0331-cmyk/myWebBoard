@@ -17,8 +17,8 @@ router.route('/reg')
     const dbConn = require('../db/dbConnect');
     // 아이디 중복 여부 확인
     try{
-        let sql = `select * from user where userid='${userid}'`;
-        let [rows] = await dbConn.query(sql);
+        let sql = 'select * from user where userid = ?';
+        let [rows] = await dbConn.query(sql, [userid]);
         if( rows.length > 0 ) {
             console.error('중복 아이디');
             return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다.'});
@@ -29,8 +29,8 @@ router.route('/reg')
     }
     // 사용자 추가
     try{
-        let sql = `insert into user values('${userid}',password('${passwd}'),'${name}','${email}',now())`;
-        let [results] = await dbConn.query(sql);
+        let sql = 'insert into user values(?, password(?), ?, ?, now())';
+        let [results] = await dbConn.query(sql, [userid, passwd, name, email]);
         console.log('사용자 등록 성공:', results);
         return res.render('register_res', {error:false, name: name});
     } catch(err) {
@@ -43,6 +43,9 @@ router.route('/reg')
 // 라우팅 설정
 router.route('/login')
 .get((req,res)=>{
+    if (req.session.userid) {
+        return res.redirect('/board/list');
+    }
     res.render('login');
 })
 .post(async(req,res)=>{
@@ -55,8 +58,8 @@ router.route('/login')
     const dbConn = require('../db/dbConnect');
     // 사용자 확인
     try{
-        let sql = `select * from user where userid='${userid}' and passwd=password('${passwd}')`;
-        let [rows] = await dbConn.query(sql);
+        let sql = 'select * from user where userid = ? and passwd = password(?)';
+        let [rows] = await dbConn.query(sql, [userid, passwd]);
         if( rows.length == 0 ) {
             console.error('로그인 오류');
             return res.render('login_res', {error: true, msg: '아이디 또는 비밀번호가 일치하지 않습니다.'});
@@ -66,12 +69,23 @@ router.route('/login')
         // 세션에 인증 정보 저장
         req.session.userid = userid;
         req.session.name = name;
-        return res.render('login_res', {error: false, name: name});
+        return res.redirect('/board/list');
     } catch(err) {
         console.error('쿼리 실행 오류:', err);
         return res.status(400).send('쿼리 실행 오류');
     }
 
+});
+
+router.post('/logout', (req, res, next) => {
+    req.session.destroy((err) => {
+        if (err) {
+            console.error('로그아웃 세션 삭제 오류:', err);
+            return next(err);
+        }
+        res.clearCookie('connect.sid');
+        return res.redirect('/users/login');
+    });
 });
 
 router.route('/info')

@@ -1,54 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
-<style>
-  table { width: 600px; }
-</style>
 <body>
-  <h1>게시판</h1>
-  <table>
-    <tr>
-      <th>글번호</th>
-      <th>작성자</th>
-      <th>제 목</th>
-      <th>작성일</th>
-      <th>조회</th>
-    </tr>
-    <% for (let i = 0; i < rows.length; i++) {
-     let row = rows[i];
-    %>
-    <tr>
-        <td><%= row.idx %></td>
-        <td><%= row.userid %></td>
-        <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
-        <td><%= row.reg_date %></td>
-        <td><%= row.hit %></td>
-    </tr>
-    <% } %>
-  </table>
-<%
-  let prev = page - 1;
-  let next = page + 1;
-%>
-    <table>
-    <tr>
-        <td width="33%">
-        <% if (prev >= 0) { %>
-            <a href="/board/list/<%= prev %>">[이전]</a>
-        <% } %>
-        </td>
-        <td></td>
-        <td width="33%">
-        <% if (next < totalPage) { %>
-            <a href="/board/list/<%= next %>">[다음]</a>
-        <% } %>
-        </td>
-    </tr>
-    </table>
+  <main class="container">
+    <header class="site-header">
+      <a class="brand" href="/board/list">myWebBoard <span>COMMUNITY</span></a>
+      <nav class="header-actions">
+        <span class="user-label"><%= sessionName || '' %> <strong><%= userid %></strong>님</span>
+        <a class="button" href="/board/write">글쓰기</a>
+        <form method="post" action="/users/logout"><button class="secondary" type="submit">로그아웃</button></form>
+      </nav>
+    </header>
 
+    <section class="page-intro">
+      <p class="eyebrow">COMMUNITY BOARD</p>
+      <h1>게시판</h1>
+      <p>관심 있는 이야기를 나누고 새로운 소식을 확인해 보세요.</p>
+    </section>
+
+    <div class="board-layout">
+      <aside class="board-sidebar">
+        <section class="sidebar-card">
+          <h2>게시판 메뉴</h2>
+          <a class="sidebar-link active" href="/board/list"><span>전체 글</span><span aria-hidden="true">→</span></a>
+        </section>
+        <section class="sidebar-card">
+          <h2>게시글 검색</h2>
+          <form class="search-form" method="get" action="/board/list">
+            <label for="type">검색 기준</label>
+            <select id="type" name="type">
+              <option value="title" <%= searchType === 'title' ? 'selected' : '' %>>제목</option>
+              <option value="content" <%= searchType === 'content' ? 'selected' : '' %>>내용</option>
+              <option value="userid" <%= searchType === 'userid' ? 'selected' : '' %>>작성자</option>
+            </select>
+            <label for="keyword">검색어</label>
+            <input id="keyword" type="search" name="keyword" value="<%= keyword %>" placeholder="검색어를 입력하세요">
+            <button type="submit">검색하기</button>
+            <% if (keyword) { %><a class="reset-search" href="/board/list">검색 초기화</a><% } %>
+          </form>
+        </section>
+      </aside>
+
+      <section class="board-content">
+        <div class="content-heading">
+          <div><p class="eyebrow">LATEST POSTS</p><h2>전체 게시글</h2></div>
+          <span class="post-count"><%= rows.length %>개 표시</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>글번호</th><th>작성자</th><th>제목</th><th>작성일</th><th>조회수</th></tr></thead>
+            <tbody>
+            <% if (rows.length === 0) { %>
+              <tr><td class="empty" colspan="5">게시글이 없습니다.</td></tr>
+            <% } %>
+            <% for (const row of rows) { %>
+              <tr>
+                <td class="number-cell"><%= row.idx %></td>
+                <td><%= row.userid %></td>
+                <td class="title-cell"><a href="/board/view/<%= row.idx %>?page=<%= page %>&type=<%= encodeURIComponent(searchType) %>&keyword=<%= encodeURIComponent(keyword) %>"><%= row.title %></a></td>
+                <td class="date-cell"><%= row.reg_date %></td>
+                <td class="number-cell"><%= row.hit %></td>
+              </tr>
+            <% } %>
+            </tbody>
+          </table>
+        </div>
+        <nav class="pagination" aria-label="페이지 이동">
+          <% if (page > 0) { %>
+            <a href="/board/list/<%= page - 1 %>?type=<%= encodeURIComponent(searchType) %>&keyword=<%= encodeURIComponent(keyword) %>">이전</a>
+          <% } %>
+          <span><%= totalPage === 0 ? 0 : page + 1 %> / <%= totalPage %></span>
+          <% if (page + 1 < totalPage) { %>
+            <a href="/board/list/<%= page + 1 %>?type=<%= encodeURIComponent(searchType) %>&keyword=<%= encodeURIComponent(keyword) %>">다음</a>
+          <% } %>
+        </nav>
+      </section>
+    </div>
+  </main>
 </body>
 </html>

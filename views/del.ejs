@@ -1,16 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>글삭제</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <h1>글삭제</h1>
-  <form name="del" action="" method="post">
-    <p>정말 삭제하시겠습니까?</p>
-    <input type="reset" onclick="history.go(-1)" value="취소">
-    <input type="submit" value="삭제">
-  </form>
+  <main class="container narrow page-shell">
+    <header class="site-header"><a class="brand" href="/board/list">myWebBoard <span>COMMUNITY</span></a></header>
+    <section class="form-panel">
+      <h1>글삭제</h1>
+      <form class="form-card" method="post" action="/board/del/<%= idx %>">
+        <p>정말 삭제하시겠습니까?</p>
+        <input type="hidden" name="page" value="<%= page %>">
+        <input type="hidden" name="type" value="<%= searchType %>">
+        <input type="hidden" name="keyword" value="<%= keyword %>">
+        <div class="actions"><a class="button secondary" href="/board/view/<%= idx %>?page=<%= page %>">취소</a><button class="danger" type="submit">삭제</button></div>
+      </form>
+    </section>
+  </main>
 </body>
 </html>
